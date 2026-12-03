@@ -4,30 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Volksbank - Inloggen</title>
-    <link rel="stylesheet" href="inloggen.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="topbar">
         <a class="logo" href="inloggen.html" aria-label="Volksbank startpagina">
             Volksbank
         </a>
-        <button class="menu-button" type="button" aria-label="Menu">
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="login-menu">
             <span></span>
             <span></span>
             <span></span>
         </button>
+        <nav class="menu-panel" id="login-menu" aria-label="Hoofdnavigatie" hidden>
+            <a href="#login-title">Inloggen</a>
+            <a href="../week%202/rekening.html">Rekeningoverzicht</a>
+        </nav>
     </header>
     <main class="login-layout">
         <section class="login-card" aria-labelledby="login-title">
             <h1 id="login-title">Inloggen</h1>
-            <form>
+            <form id="login-form">
                 <div class="field">
                     <label for="gebruikersnaam">Gebruikersnaam</label>
-                    <input type="text" id="gebruikersnaam" name="gebruikersnaam" autocomplete="username" required>
+                    <input type="text" id="gebruikersnaam" name="gebruikersnaam" autocomplete="username">
                 </div>
                 <div class="field">
                     <label for="wachtwoord">Wachtwoord</label>
-                    <input type="password" id="wachtwoord" name="wachtwoord" autocomplete="current-password" required>
+                    <input type="password" id="wachtwoord" name="wachtwoord" autocomplete="current-password">
                 </div>
                 <button class="login-button" type="submit">Inloggen</button>
             </form>
@@ -37,5 +41,37 @@
         </aside>
     </main>
     <footer>© Willow Tarmond, Techniek College Rotterdam 2026-2027</footer>
+    <script>
+        const menuButton = document.querySelector(".menu-button");
+        const menu = document.querySelector("#login-menu");
+        const loginForm = document.querySelector("#login-form");
+
+        function setMenuOpen(isOpen) {
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menu.hidden = !isOpen;
+        }
+
+        menuButton.addEventListener("click", () => {
+            setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+        });
+
+        menu.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                setMenuOpen(false);
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                setMenuOpen(false);
+                menuButton.focus();
+            }
+        });
+
+        loginForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            window.location.href = "../week%202/rekening.html";
+        });
+    </script>
 </body>
 </html>

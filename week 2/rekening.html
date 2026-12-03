@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijn Rekeningsoverzicht</title>
+    <link rel="stylesheet" href="../week%201/style.css">
+</head>
+<body class="account-page">
+    <header class="topbar">
+        <a class="logo" href="../week%201/inloggen.html" aria-label="Volksbank rekeningsoverzicht">
+            Volksbank - [Naam rekeninghouder]
+        </a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="account-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="menu-panel" id="account-menu" aria-label="Hoofdnavigatie" hidden>
+            <a href="#rekeningsoverzicht">Rekeningoverzicht</a>
+            <a href="../week%201/inloggen.html">Uitloggen</a>
+        </nav>
+    </header>
+    <main class="account-layout">
+        <section class="account-summary" id="rekeningsoverzicht" aria-label="Rekeningsaldo en acties">
+            <div class="balance-card">
+                <h1>Saldo op je rekening</h1>
+                <p class="balance-amount">€ 2.450,00</p>
+                <p class="account-number">Rekeningnummer: NL00 VOLK 0123 4567 89</p>
+            </div>
+            <nav class="account-actions" aria-label="Rekeningacties">
+                <a class="action-button" href="overboeken.html">Overboeken</a>
+                <button type="button">Sparen</button>
+                <button type="button">Betaalverzoek</button>
+            </nav>
+        </section>
+        <section class="transactions" id="transacties" aria-labelledby="transactions-title">
+            <h2 id="transactions-title">Geschiedenis van transacties</h2>
+            <ul class="transaction-list">
+                <li><span><strong>Boodschappen</strong><small>Vandaag</small></span><span class="expense">− € 32,40</span></li>
+                <li><span><strong>Salaris</strong><small>1 december 2026</small></span><span class="income">+ € 1.850,00</span></li>
+                <li><span><strong>Abonnement telefoon</strong><small>28 november 2026</small></span><span class="expense">− € 18,00</span></li>
+                <li><span><strong>Terugbetaling</strong><small>25 november 2026</small></span><span class="income">+ € 12,50</span></li>
+                <li><span><strong>Huur</strong><small>1 november 2026</small></span><span class="expense">− € 850,00</span></li>
+            </ul>
+        </section>
+    </main>
+    <footer>© Willow Tarmond, Techniek College Rotterdam 2026-2027</footer>
+    <script>
+        const menuButton = document.querySelector(".menu-button");
+        const menu = document.querySelector("#account-menu");
+
+        function setMenuOpen(isOpen) {
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menu.hidden = !isOpen;
+        }
+
+        menuButton.addEventListener("click", () => {
+            setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+        });
+
+        menu.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                setMenuOpen(false);
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                setMenuOpen(false);
+                menuButton.focus();
+            }
+        });
+    </script>
+</body>
+</html>
