@@ -1,3 +1,4 @@
+/* Algemene kleuren, lettertype en paginaraster. */
 body {
     font-family: "Times New Roman", Times, serif;
     background-color: #f1f8f2;
@@ -12,6 +13,7 @@ body {
     grid-template-rows: 118px minmax(0, 1fr) 54px;
 }
 
+/* Gedeelde bovenbalk, logo en toegankelijke navigatie. */
 .topbar {
     position: relative;
     z-index: 1;
@@ -97,6 +99,7 @@ body {
     background-color: #e8f5e9;
 }
 
+/* Opmaak van de inlogpagina en de afbeelding naast het formulier. */
 .login-layout {
     min-height: 0;
     display: grid;
@@ -167,6 +170,10 @@ input:focus {
     background-color: #66bb6a;
 }
 
+.login-error {
+    color: #b3261e;
+}
+
 .login-image {
     width: 100%;
     aspect-ratio: 1.25 / 1;
@@ -191,6 +198,7 @@ footer {
     text-align: center;
 }
 
+/* Rekeningoverzicht: saldo, acties en transactielijst. */
 .account-layout {
     min-height: 0;
     display: grid;
@@ -324,6 +332,7 @@ footer {
     background-color: #66bb6a;
 }
 
+/* Overboekingsformulier en de bijbehorende bevestigingsmelding. */
 .transfer-page {
     grid-template-rows: 118px minmax(0, 1fr) 54px;
 }
@@ -421,6 +430,7 @@ footer {
     color: #1f4d2b;
 }
 
+/* Stapelt onderdelen en verkleint tussenruimtes op smalle schermen. */
 @media (max-width: 760px) {
     body {
         grid-template-rows: 120px auto 54px;

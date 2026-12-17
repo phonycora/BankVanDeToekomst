@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volksbank - Inloggen</title>
+    <!-- Laadt de interacties van de inlogpagina en de gedeelde vormgeving. -->
+    <script src="scriptinloggen.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Bovenbalk met het logo en de inklapbare navigatie. -->
+    <header class="topbar">
+        <a class="logo" href="inloggen.html" aria-label="Volksbank startpagina">
+            Volksbank
+        </a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="login-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="menu-panel" id="login-menu" aria-label="Hoofdnavigatie" hidden>
+            <a href="#login-title">Inloggen</a>
+        </nav>
+    </header>
+    <main class="login-layout">
+        <!-- Formulier voor de demo-inloggegevens en eventuele foutmeldingen. -->
+        <section class="login-card" aria-labelledby="login-title">
+            <h1 id="login-title">Inloggen</h1>
+            <form id="login-form">
+                <div class="field">
+                    <label for="username">Gebruikersnaam</label>
+                    <input type="text" id="username" name="gebruikersnaam" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="password">Wachtwoord</label>
+                    <input type="password" id="password" name="wachtwoord" autocomplete="current-password" required>
+                </div>
+                <button class="login-button" type="submit">Inloggen</button>
+                <p class="login-error" id="melding" role="alert" hidden></p>
+            </form>
+        </section>
+        <!-- Afbeelding naast het inlogformulier. -->
+        <aside class="login-image">
+            <img src="../img/mensen%20samen.webp" alt="Mensen die samen hand in hand staan">
+        </aside>
+    </main>
+    <footer>© Willow Tarmond, Techniek College Rotterdam 2026-2027</footer>
+</body>
+</html>
